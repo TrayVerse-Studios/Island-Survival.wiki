@@ -8,21 +8,22 @@ A player guide to surviving the island, crafting your way out, and going home.
 
 1. [Goal](#goal)
 2. [Main Menu](#main-menu)
-3. [The Screen](#the-screen)
-4. [Stats](#stats)
-5. [How a Day Works](#how-a-day-works)
-6. [Inventory](#inventory)
-7. [Selecting Tools](#selecting-tools)
-8. [Scavenging](#scavenging)
-9. [Crafting](#crafting)
-10. [Food, Water, and Medicine](#food-water-and-medicine)
-11. [Shelters and Rest](#shelters-and-rest)
-12. [Combat](#combat)
-13. [Random Events](#random-events)
-14. [Rescue Missions](#rescue-missions)
-15. [Saving and Loading](#saving-and-loading)
-16. [Item Catalog](#item-catalog)
-17. [Tips](#tips)
+3. [Difficulty](#difficulty)
+4. [The Screen](#the-screen)
+5. [Stats](#stats)
+6. [How a Day Works](#how-a-day-works)
+7. [Inventory](#inventory)
+8. [Selecting Tools](#selecting-tools)
+9. [Scavenging](#scavenging)
+10. [Crafting](#crafting)
+11. [Food, Water, and Medicine](#food-water-and-medicine)
+12. [Shelters and Rest](#shelters-and-rest)
+13. [Combat](#combat)
+14. [Random Events](#random-events)
+15. [Rescue Missions](#rescue-missions)
+16. [Saving and Loading](#saving-and-loading)
+17. [Item Catalog](#item-catalog)
+18. [Tips](#tips)
 
 ---
 
@@ -45,13 +46,42 @@ Until you escape, every day is about staying alive: food, water, stamina, shelte
 
 | Button | What it does |
 | --- | --- |
-| **New Game** | Starts a fresh run at Day 0 with empty inventory and full stats. |
-| **Load Game** | Opens a saved `.json` file and continues that run. |
+| **New Game** | Starts a fresh run. You pick a difficulty, then begin at Day 0 with empty inventory and full stats. |
+| **Load Game** | Opens a saved `.json` file and continues that run (including its stored difficulty). |
 | **Quit** | Closes the game. |
 
-On a new game you may find a small pile of materials washed up on the shore. That is luck, not a guarantee.
+On a new game you may find a small pile of materials washed up on the shore (about a 1-in-5 chance). That is luck, not a guarantee.
+
+If you have never saved before, the game offers to open the online wiki for tips.
 
 Saves are stored in `Documents/IslandSurvivalSaves` by default.
+
+---
+
+## Difficulty
+
+Chosen once at the start of a new game. It is stored in the save.
+
+| Setting | Multiplier |
+| --- | --- |
+| Very Easy | 0.5 |
+| Easy | 0.75 |
+| Normal | 1 |
+| Hard | 1.25 |
+| Very Hard | 1.5 |
+
+The multiplier scales:
+
+- Damage you take (storms, thirst, starvation, sickness, combat hits that land)
+- Daily thirst
+- Hunger lost when converting food into stamina
+- How fast sickness builds when something makes you ill
+- How tired scavenging makes you
+- Enemy health, reaction, and attack speed in combat
+
+Healing, eating, drinking, and rest bonuses are **not** scaled. A bandage still heals 5. Cooked meat still gives 25 hunger.
+
+On Normal, the numbers in this wiki are exact. On harder settings, plan more water and a stronger camp.
 
 ---
 
@@ -64,8 +94,9 @@ While a run is active you will see:
 - **SICK** label if you are ill
 - **Scavenge**, **Inventory**, and **Crafting** on the right
 - **Advance** at the bottom — this ends the current day
-- **File** menu: Save / Load Save
-- **Quit** menu: Save & Quit / Quit
+- **File** menu: Save, Save As, Load Save
+- **Quit** — asks to confirm, then saves if you already have a file (or offers Save As)
+- **Wiki** — opens the project's GitHub wiki in a browser
 
 You can scavenge, open inventory, and craft as many times as you want **during** a day, as long as you have the stamina and space. Press **Advance** only when you are ready for the next day and its event.
 
@@ -86,15 +117,16 @@ Health is lost from:
 - Storms (10, or 5 if your shelter is destroyed)
 - Dehydration (40 if Hydration is already 0 at the daily thirst tick)
 - Starvation (8 if Hunger is 0 and you cannot convert food into stamina)
-- Sickness (10 per sick day)
+- Sickness (10 per sick morning)
 - Combat and some village outcomes
-- Raw food that makes you ill does not hit Health immediately, but sickness will
 
-Health is restored by **herbal medicine** (+15) and by staying out of trouble.
+Those losses are multiplied by difficulty.
+
+Health is restored by **herbal medicine** (+15) and **bandages** (+5).
 
 ### Stamina
 
-Energy for work. **Scavenging costs 10 stamina.**
+Energy for work. **Scavenging costs 5 stamina** (scaled by difficulty).
 
 Each morning:
 
@@ -116,7 +148,7 @@ Eat from Inventory with **Consume**. Nutrition values are listed in the [Item Ca
 
 ### Hydration
 
-How thirsty you are. Every morning you lose **5 Hydration**. If you are already at 0, you also lose **40 Health**.
+How thirsty you are. Every morning you lose **5 Hydration** (scaled by difficulty). If you are already at 0, you also lose **40 Health** (also scaled).
 
 Drink fresh water or juice. Salt water **lowers** Hydration. Fruit also gives a little water.
 
@@ -125,10 +157,10 @@ Drink fresh water or juice. Salt water **lowers** Hydration. Fruit also gives a 
 A hidden counter. While it is above 0:
 
 - The **SICK** label appears
-- You lose 10 Health each morning
+- You lose 10 Health each morning (scaled by difficulty)
 - The counter drops by 1 each morning
 
-Raw meat has a 30% chance per serving to add sickness. **Herbal medicine** heals 15 Health and reduces sickness.
+Raw meat has a 30% chance per consume action to add sickness (2 per serving, scaled up on harder difficulties). **Herbal medicine** heals 15 Health and reduces sickness by 4 per serving.
 
 ---
 
@@ -150,7 +182,7 @@ Nothing on the island is on a timer except this day loop. If you are low on wate
 
 ## Inventory
 
-Default capacity is **10** items. Every single object counts as 1 space, including each tool.
+Default capacity is **15** items. Every single object counts as 1 space, including each tool.
 
 | Backpack | Capacity |
 | --- | --- |
@@ -164,9 +196,9 @@ Owning any backpack of that tier sets your cap. You cannot drop a backpack if th
 ### Inventory window
 
 - Search box filters item names
-- Click an item to see quantity, durability, nutrition, damage, and its description
+- Click an item to see quantity, durability, nutrition, hydration, damage, and its description
 - **Select** equips a pickaxe, axe, sword, container, or rest item
-- **Consume** eats or drinks a typed amount
+- **Consume** / **Use** eats, drinks, or applies a typed amount (food, drink, medicine, bandages)
 - **Drop** removes a typed amount forever
 
 If inventory is full you cannot scavenge or pick up more loot. Crafting that produces more items than it consumes also needs free space.
@@ -196,7 +228,7 @@ You can carry several copies of the same tool. The game uses the first durabilit
 Requirements:
 
 - Health above 0
-- At least 5 stamina
+- At least **5** stamina
 - At least 1 free inventory space
 
 Each scavenge rolls **10** times against your current chance table:
@@ -225,7 +257,7 @@ Higher-tier tools do not just find more of the same thing. They unlock new mater
 
 If a container is selected you can also roll salt water, which **uses up** one empty container of that type.
 
-Scavenging always costs 10 stamina, even if you find nothing.
+Scavenging always costs 5 stamina (scaled by difficulty), even if you find nothing.
 
 ---
 
@@ -295,13 +327,14 @@ In Inventory, pick the item, type how many, press **Consume**.
 
 | Item | Hunger | Hydration | Notes |
 | --- | --- | --- | --- |
-| Apple | +5 | +5 | —|
-| Orange | +5 | +5 | — |
+| Apple | +5 | +5 | Also a drink |
+| Orange | +5 | +5 | Also a drink |
 | Lemon | +5 | +5 | Also used to craft batteries |
 | Coconut | +10 | +5 | Can be split into shells |
 | Raw Meat | +15 | — | 30% chance to cause sickness |
 | Cooked Meat | +25 | — | Needs campfire |
-| Herbal Medicine | 0 | — | +15 Health, reduces sickness |
+| Herbal Medicine | 0 | — | +15 Health, −4 sickness per serving |
+| Bandage | — | — | Use from Inventory: +5 Health per bandage |
 | Shell / Bowl / Bucket of fresh water | 0 | +10 / +25 / +50 | Boiled |
 | Shell / Bowl / Bucket of salt water | 0 | −5 / −10 / −20 | Makes you thirstier |
 | Fruit juices | 0 | +5 / +10 / +20 | Shell / bowl / bucket |
@@ -310,8 +343,8 @@ Cook meat. Boil water. Do not drink seawater.
 
 ### Medicine
 
-- **Bandage** — crafted from fibre and vine. No automatic heal button yet; keep it as a crafted supply.
-- **Herbal Medicine** — leaf + coconut at a crafting bench. This is your sickness cure.
+- **Bandage** — fibre + vine at a crafting bench. Use it from Inventory to heal 5 Health.
+- **Herbal Medicine** — leaf + coconut at a crafting bench. This is your sickness cure and a stronger heal.
 
 ---
 
@@ -333,7 +366,7 @@ Select the camp in Inventory so it is your rest item.
 - Any other selected shelter: you lose 5 Health and **that shelter is destroyed**
 - No shelter: you lose 10 Health
 
-A destroyed shelter is removed from inventory. Rebuild before the next storm.
+Storm damage is scaled by difficulty. A destroyed shelter is removed from inventory. Rebuild before the next storm.
 
 ---
 
@@ -349,10 +382,13 @@ If you fight, a battle window opens:
 4. Click **Next Turn**
 5. When the enemy attacks, a yellow **CLICK!** button appears. Press it in time to block. Miss it and you take the attack’s damage
 
+Enemy health, how often they dodge, and how short the block window is all rise with difficulty.
+
 ### Rules of thumb
 
 - You can always punch (5 damage). It never breaks.
 - Swords are melee only.
+- Axes can be used as melee weapons.
 - Spears work as melee **and** thrown ranged weapons (no ammo).
 - Bows need **Arrows**.
 - Blaster and Omega Blaster are strong ranged weapons with no ammo.
@@ -368,7 +404,7 @@ If you fight, a battle window opens:
 | Island Wolf | Fast | Raw meat, fur |
 | Wild Boar | Medium | Raw meat, hide, tusk |
 | Giant Crab | Slow, tanky | Raw meat, shell |
-| Komodo Dragon | High | None yet |
+| Komodo Dragon | High | None |
 
 ### Aliens
 
@@ -397,7 +433,7 @@ Each morning after needs are applied, the game rolls **1 to 101**.
 | 31–40 | Mission signal / ship / UFO scene (depends on your gear) |
 | 41–50 | Animal encounter |
 | 51–60 | Alien encounter (only after the UFO arrival scene, if you did not abandon it) |
-| 61–90 | Quiet day |
+| 61–100 | Quiet day |
 | 101 | Mysterious cave — only if your selected pickaxe is Ruby or Galaxium |
 
 The cave can dump a large amount of **Galaxium Ore** into your pack, wearing the pickaxe once per ore you actually pick up. Make space first.
@@ -444,16 +480,22 @@ You can keep playing after abandoning both rescues, but there is no third ending
 
 ## Saving and Loading
 
-**File → Save** writes:
+**File → Save** writes to the current file if you already have one, otherwise asks where to put it.
 
-- a `.json` save of stats, inventory, missions, selected tools, and the event log
+**File → Save As** always asks for a new path.
+
+Each save writes:
+
+- a `.json` file of stats, inventory, missions, selected tools, difficulty, and the event log
 - a matching `.md` copy of the text log
 
 **File → Load Save** reads a `.json` and updates the live bars.
 
-**Quit → Save & Quit** prompts a save, then closes the game.
+**Quit** asks if you are sure. If a save file is already linked to this run it is written automatically. Otherwise you are asked whether to save first.
 
 Saves do not pause the current event window. Save between days when the main screen is idle.
+
+Default folder: `Documents/IslandSurvivalSaves`.
 
 ---
 
@@ -531,6 +573,7 @@ Durability: Wooden 20, Stone 50, Iron 75, Diamond 150, Ruby 250, Galaxium 500.
 | Type | Description | Wooden | Stone | Iron | Diamond | Ruby | Galaxium |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Sword (melee) | It's a sword | 2 | 5 | 15 | 25 | 50 | 200 |
+| Axe (melee) | Chop chop chop | 5 | 10 | 20 | 30 | 65 | 250 |
 | Spear (melee or ranged) | Thrust and throw | 5 | 10 | 18 | 30 | 75 | 300 |
 | Bow (needs arrows) | Arrows not included | 5 | 10 | 18 | 30 | 75 | 300 |
 
@@ -540,7 +583,7 @@ Durability: Wooden 20, Stone 50, Iron 75, Diamond 150, Ruby 250, Galaxium 500.
 | Blaster | Pew pew | 350 |
 | Omega Blaster | PEW PEW | 500 |
 
-Punch is not an item. It always deals 5.
+Punch is not an item. It always deals 5. Blaster and Omega Blaster have 500 durability.
 
 ### Stations and shelters
 
@@ -586,18 +629,15 @@ Punch is not an item. It always deals 5.
 
 ## Tips
 
-1. **Water first.** A dry morning can deal 40 damage. Craft a container early, scavenge with it selected, and boil what you find.
+1. **Water first.** A dry morning can deal 40 damage (more on hard). Craft a container early, scavenge with it selected, and boil what you find.
 2. **Do not Advance hungry and thirsty.** Eat and drink on the same day you gather.
 3. **Build a campfire and cook meat.** Raw meat is a sickness lottery.
 4. **Make a crafting bench, then stone tools.** Stone is the first real upgrade over punching the ground with wood.
-5. **Keep inventory space.** A full pack wastes scavenge rolls and cave ore.
-6. **Craft a backpack before you start stockpiling ore.**
-7. **Select your best tools.** Auto-equip helps, but after a break or a craft, open Inventory and Select.
-8. **Fortify before you get greedy.** Storms delete weak shelters.
-9. **Iron sword before raiding.** Village loot is nice. A 20 Health beating is not.
+5. **Keep inventory space.** A full pack wastes scavenge rolls and cave ore. Base cap is 15 — craft a backpack before you stockpile ore.
+6. **Select your best tools.** Auto-equip helps, but after a break or a craft, open Inventory and Select.
+7. **Fortify before you get greedy.** Storms delete weak shelters.
+8. **Iron sword before raiding.** Village loot is nice. A 20 Health beating is not.
+9. **Carry bandages.** They are cheap and heal 5 on use.
 10. **Ship ending is the simple ending.** If you want it, do not smelt galaxium until after you board — galaxium and advanced gear make the captain turn you away.
 11. **Galaxium is the UFO ending.** Save a ruby or galaxium pickaxe for roll 101, empty some pack space, and enter the cave.
-12. **Block in combat.** The yellow click is the whole fight. Fast enemies give you almost no time.
-13. **Bring spears or a blaster to the Goliath.** Punching a 500 HP alien is a long, dangerous evening.
-
-Good luck. Survive.
+12. **Difficulty is permanent for that save.** If Very Hard is chewing through your water, that is working as designed.
